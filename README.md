@@ -1,7 +1,7 @@
 # DataCenter Tycoon Mod Menu: my notes
 
 Unofficial offline build of DataCenter Tycoon 0.1.0 with a built-in menu for single-player use. Not affiliated with the game's developer.
-offical mod menu link also this is open to anyone have fun :)
+offical mod menu link https://void-vpn-8d566.web.app/ also this is open to anyone have fun :)
 ## What is in this repo
 - `dct-mod-all/site/`: the folder I host as the website
 - `dct-mod-all/local-web/`: same game without the hosting files, for running on my own computer
