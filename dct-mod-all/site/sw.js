@@ -1,0 +1,5 @@
+const CACHE="dct-mod-v5";
+const URLS=["./", "./assets/CanvasRenderer-CoUo2ZBE.js", "./assets/Filter-bbcSYcK-.js", "./assets/RenderTargetSystem-CqZmbKLm.js", "./assets/WebGLRenderer--JKJnh6E.js", "./assets/WebGPURenderer-C8lKL6GA.js", "./assets/artWorker-B6FyvNBJ.js", "./assets/browserAll-S8NsrM6Q.js", "./assets/favicon-kBQQ4u-b.png", "./assets/getTexelRangeRects-DeDX72z6.js", "./assets/index-B8EZLlnw.js", "./assets/index-C8G1ff71.js", "./assets/index-CyyvUkKU.css", "./assets/web-BMk6SreE.js", "./assets/web-D2uhFW-n.js", "./assets/web-nKniWWKz.js", "./assets/webworkerAll-DQpsvXgq.js", "./cordova.js", "./cordova_plugins.js", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS)).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
